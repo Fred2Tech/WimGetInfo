@@ -1,0 +1,61 @@
+# .gitignore pour projet C# WimGetInfo
+# Exclure les fichiers et dossiers de build, binaires, dépendances, etc.
+
+# Dossiers de build
+bin/
+obj/
+
+# Fichiers de build et logs
+*.user
+*.suo
+*.log
+*.vspscc
+*.vssscc
+*.cache
+*.pdb
+*.mdb
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.ipch
+*.psess
+*.vsp
+*.vsix
+*.docstates
+*.pidb
+*.svclog
+*.scc
+*.vssscc
+*.vspscc
+*.tmp
+*.bak
+*.swp
+*.swo
+*.sln.docstates
+
+# Fichiers de configuration utilisateur
+*.vs/
+
+# Fichiers de publication
+publish/
+
+# Ne pas exclure les scripts batch et PowerShell
+!*.bat
+!*.ps1
+
+# Fichiers de dépendances NuGet
+*.nupkg
+*.snupkg
+# Dossier de packages NuGet
+packages/
+
+# Fichiers de test
+TestResults/
+
+# Fichiers de configuration secrets
+secrets.json

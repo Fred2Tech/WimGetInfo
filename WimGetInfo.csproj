@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net6.0</TargetFramework>
+  <AssemblyName>WimGetInfo</AssemblyName>
+  <RootNamespace>WimGetInfo</RootNamespace>
+    <Nullable>enable</Nullable>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ManagedWimLib" Version="1.4.1" />
+  </ItemGroup>
+
+  <!-- Copier libwim-15.dll x64 à côté de l'exécutable -->
+  <Target Name="CopyNativeDLL" AfterTargets="Publish">
+    <ItemGroup>
+      <NativeDLL Include="$(PublishDir)x64\libwim-15.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(NativeDLL)" DestinationFolder="$(PublishDir)" />
+    <Message Text="✅ libwim-15.dll copiée à côté de l'exécutable" Importance="high" />
+  </Target>
+
+</Project>
